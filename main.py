@@ -64,7 +64,7 @@ def install_app(args):
     install_list: List[General] = []
     app = args.app
     if "gapps" in app:
-        install_list.append(Gapps(args.android_version))
+        install_list.append(Gapps(args.android_version, args.gapps_variant))
     if "libndk" in app and "houdini" not in app:
         arch = helper.host()[0]
         if arch == "x86_64":
@@ -123,7 +123,7 @@ def remove_app(args):
     remove_list: List[General] = []
     app = args.app
     if "gapps" in app:
-        remove_list.append(Gapps(args.android_version))
+        remove_list.append(Gapps(args.android_version, args.gapps_variant))
     if "libndk" in app and "houdini" not in app:
         remove_list.append(Ndk(args.android_version))
     if "libhoudini" in app and "ndk" not in app:
@@ -208,6 +208,8 @@ def interact():
         choices=[
             Choice(name="Android 11", value="11"),
             Choice(name="Android 13", value="13"),
+            Choice(name="Android 14", value="14"),
+            Choice(name="Android 15", value="15"),
             Choice(name="Exit", value=None)
         ],
         default="13",
@@ -242,8 +244,17 @@ def interact():
             invalid_message="should be at least 1 selection",
             choices=install_choices
         ).execute()
-        microg_variants = ["Standard", "NoGoolag",
-                           "UNLP", "Minimal", "MinimalIAP"]
+        microg_variants = ["Standard", "NoGoolag", "UNLP", "Minimal", "MinimalIAP"]
+        gapps_variants = ["Standard", "TV"]
+
+        if "gapps" in apps:
+            gapps_variant = inquirer.select(
+                message="Select GApps variant",
+                choices=gapps_variants,
+                default="Standard"
+            ).execute()
+            args.gapps_variant = gapps_variant
+
         if "microg" in apps:
             microg_variant = inquirer.select(
                 message="Select MicroG variant",
@@ -251,6 +262,7 @@ def interact():
                 default="Standard",
             ).execute()
             args.microg_variant = microg_variant
+
         args.app = apps
         install_app(args)
     elif action == "Remove":
@@ -262,7 +274,7 @@ def interact():
             choices=[*install_choices, *hack_choices]
         ).execute()
         args.app = apps
-        args.microg_variant="Standard"
+        args.gapps_variant = args.microg_variant = "Standard"
         remove_app(args)
     elif action == "Hack":
         apps = inquirer.checkbox(
@@ -288,7 +300,7 @@ def main():
                         dest='android_version',
                         help='Specify the Android version',
                         default="13",
-                        choices=["11", "13"])
+                        choices=["11", "13", "14", "15"])
 
     # android command
     certified = subparsers.add_parser(
@@ -343,7 +355,7 @@ widevine: Add support for widevine DRM L3
     hack_parser.set_defaults(func=hack_option)
 
     args = parser.parse_args()
-    args.microg_variant = "Standard"
+    args.gapps_variant = args.microg_variant = "Standard"
     if hasattr(args, 'func'):
         args_dict = vars(args)
         helper.check_root()

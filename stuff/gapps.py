@@ -9,17 +9,39 @@ class Gapps(General):
     partition = "system"
     dl_links = {
         "11": {
-            "x86_64": ["https://sourceforge.net/projects/opengapps/files/x86_64/20220503/open_gapps-x86_64-11.0-pico-20220503.zip", "5a6d242be34ad1acf92899c7732afa1b"],
-            "x86": ["https://sourceforge.net/projects/opengapps/files/x86/20220503/open_gapps-x86-11.0-pico-20220503.zip", "efda4943076016d00b40e0874b12ddd3"],
-            "arm64-v8a": ["https://sourceforge.net/projects/opengapps/files/arm64/20220503/open_gapps-arm64-11.0-pico-20220503.zip", "7790055d34bbfc6fe610b0cd263a7add"],
-            "armeabi-v7a": ["https://sourceforge.net/projects/opengapps/files/arm/20220215/open_gapps-arm-11.0-pico-20220215.zip", "8719519fa32ae83a62621c6056d32814"]
+            "Standard": {
+                "x86_64": ["https://sourceforge.net/projects/opengapps/files/x86_64/20220503/open_gapps-x86_64-11.0-pico-20220503.zip", "5a6d242be34ad1acf92899c7732afa1b"],
+                "x86": ["https://sourceforge.net/projects/opengapps/files/x86/20220503/open_gapps-x86-11.0-pico-20220503.zip", "efda4943076016d00b40e0874b12ddd3"],
+                "arm64-v8a": ["https://sourceforge.net/projects/opengapps/files/arm64/20220503/open_gapps-arm64-11.0-pico-20220503.zip", "7790055d34bbfc6fe610b0cd263a7add"],
+                "armeabi-v7a": ["https://sourceforge.net/projects/opengapps/files/arm/20220215/open_gapps-arm-11.0-pico-20220215.zip", "8719519fa32ae83a62621c6056d32814"]
+            }
         },
         "13": {
-            "x86_64": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-x86_64-20231028.zip", "63ccebbf93d45c384f58d7c40049d398"],
-            "x86": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-x86-20231028.zip", "f12b6a8ed14eedbb4b5b3c932a865956"],
-            "arm64-v8a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-arm64-20231028.zip", "11180da0a5d9f2ed2863882c30a8d556"],
-            "armeabi-v7a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-arm-20231028.zip", "d525c980bac427844aa4cb01628f8a8f"]
-        }
+            "Standard": {
+                "x86_64": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-x86_64-20231028.zip", "63ccebbf93d45c384f58d7c40049d398"],
+                "x86": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-x86-20231028.zip", "f12b6a8ed14eedbb4b5b3c932a865956"],
+                "arm64-v8a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-arm64-20231028.zip", "11180da0a5d9f2ed2863882c30a8d556"],
+                "armeabi-v7a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20231028/MindTheGapps-13.0.0-arm-20231028.zip", "d525c980bac427844aa4cb01628f8a8f"]
+            },
+            "TV": {
+                "x86_64": ["https://github.com/WayDroid-ATV/mindthegapps_tv/releases/download/20260120/MindTheGapps-13.0.0-x86_64-ATV-full-20260120_155815.zip", "b8c3dab4a9bb2378d2cbbfb9ca65c00a"],
+                "arm64-v8a": ["https://github.com/WayDroid-ATV/mindthegapps_tv/releases/download/20260120/MindTheGapps-13.0.0-arm64-ATV-full-20260120_163542.zip", "4da3534681c0fcb698c5b19f382e2c7a"]
+            }
+        },
+        "14": {
+            "Standard": {
+                "x86_64": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20250330/MindTheGapps-14.0.0-x86_64-20250330.zip", "f9da567989d18aa33d51cf6faa385798"],
+                "arm64-v8a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20250330/MindTheGapps-14.0.0-arm64-20250330.zip", "5cf957fb34957153ea8623b37ccf5fcb"],
+                "armeabi-v7a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20250330/MindTheGapps-14.0.0-arm-20250330.zip", "3cf42614d0cad15b3dda11aa77ada7dd"]
+            }
+        },
+        "15": {
+            "Standard": {
+                "x86_64": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20250330/MindTheGapps-14.0.0-x86_64-20250330.zip", "f9da567989d18aa33d51cf6faa385798"],
+                "arm64-v8a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20250330/MindTheGapps-14.0.0-arm64-20250330.zip", "5cf957fb34957153ea8623b37ccf5fcb"],
+                "armeabi-v7a": ["https://github.com/s1204IT/MindTheGappsBuilder/releases/download/20250330/MindTheGapps-14.0.0-arm-20250330.zip", "3cf42614d0cad15b3dda11aa77ada7dd"]
+            }
+        },
     }
     android_version = ...
     dl_link = ...
@@ -94,11 +116,11 @@ class Gapps(General):
         "product/lib/libjni_latinimegoogle.so",
     ]
 
-    def __init__(self, android_version="11") -> None:
+    def __init__(self, android_version="13", variant="Standard") -> None:
         super().__init__()
         self.android_version = android_version
-        self.dl_link = self.dl_links[android_version][self.arch[0]][0]
-        self.act_md5 = self.dl_links[android_version][self.arch[0]][1]
+        self.dl_link = self.dl_links[android_version][variant][self.arch[0]][0]
+        self.act_md5 = self.dl_links[android_version][variant][self.arch[0]][1]
         if android_version == "11":
             self.id = "OpenGapps"
         else:
@@ -107,7 +129,7 @@ class Gapps(General):
     def copy(self):
         if self.android_version == "11":
             return self.copy_11()
-        elif self.android_version == "13":
+        else:
             return self.copy_13()
 
     def copy_11(self):
